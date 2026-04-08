@@ -6,7 +6,6 @@ import json
 import re
 import sys
 import time
-from base64 import b64encode
 from datetime import datetime
 
 import requests
@@ -14,10 +13,8 @@ from dotenv import load_dotenv
 import os
 
 
-def make_auth_header(email, token):
-    credentials = f"{email}/token:{token}"
-    encoded = b64encode(credentials.encode()).decode()
-    return {"Authorization": f"Basic {encoded}"}
+def make_auth_header(token):
+    return {"Authorization": f"Bearer {token}"}
 
 
 def api_request(base_url, endpoint, headers, params=None):
@@ -138,15 +135,14 @@ def main():
     args = parser.parse_args()
 
     subdomain = os.getenv("ZENDESK_SUBDOMAIN")
-    email = os.getenv("ZENDESK_EMAIL")
-    token = os.getenv("ZENDESK_API_TOKEN")
+    token = os.getenv("ZENDESK_OAUTH_TOKEN")
 
-    if not all([subdomain, email, token]):
-        print("Error: Set ZENDESK_SUBDOMAIN, ZENDESK_EMAIL, and ZENDESK_API_TOKEN in .env", file=sys.stderr)
+    if not all([subdomain, token]):
+        print("Error: Set ZENDESK_SUBDOMAIN and ZENDESK_OAUTH_TOKEN in .env", file=sys.stderr)
         sys.exit(1)
 
     base_url = f"https://{subdomain}.zendesk.com"
-    headers = make_auth_header(email, token)
+    headers = make_auth_header(token)
 
     # Resolve org
     try:

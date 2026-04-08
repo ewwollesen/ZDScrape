@@ -15,8 +15,7 @@ cp .env.example .env
 ### Credentials
 
 - **ZENDESK_SUBDOMAIN** — the part before `.zendesk.com` in your URL
-- **ZENDESK_EMAIL** — your Zendesk login email
-- **ZENDESK_API_TOKEN** — generate in Admin Center > Apps and integrations > APIs > Zendesk API
+- **ZENDESK_OAUTH_TOKEN** — an OAuth access token (see [Creating and using OAuth tokens](https://developer.zendesk.com/documentation/api-basics/authentication/creating-and-using-oauth-tokens-with-the-api/))
 
 ## Usage
 
